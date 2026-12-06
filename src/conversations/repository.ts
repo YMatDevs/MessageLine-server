@@ -12,7 +12,7 @@ type ConversationList = Conversation[];
 type NewConversation = {
     users: string[];
     type: ConversationType;
-    conversation_name?: string; 
+    conversation_name?: string;
     description?: string;
 }
 
@@ -54,10 +54,8 @@ export const ConversationRepository = {
         
     }),
     
-    delete: async (conversation_id: string) => RlsTransaction<Conversation>(async (transaction) => {
-        const [ conversation ] = await transaction.delete(conversationTable).where(eq(conversationTable.conversation_id, conversation_id)).returning();
-        if(!conversation) throw new DBError("Conversation does not exist");
-        return conversation;
+    delete: async (conversation_id: string) => RlsTransaction<void>(async (transaction) => {
+        await transaction.delete(conversationTable).where(eq(conversationTable.conversation_id, conversation_id));
     }),
 
 
